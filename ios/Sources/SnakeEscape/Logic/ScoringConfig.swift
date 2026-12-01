@@ -104,14 +104,14 @@ public enum ScoreCalculator {
         let finalScore = max(0, gross - totalDeduction)
 
         return LevelScoreBreakdown(
-            level = level,
-            baseScore = base,
-            speedMultiplier = speedMult,
-            grossScore = gross,
-            hintPenalty = hintPen,
-            gridVisionPenalty = gvPen,
-            heartPenalty = heartPen,
-            finalScore = finalScore
+            level: level,
+            baseScore: base,
+            speedMultiplier: speedMult,
+            grossScore: gross,
+            hintPenalty: hintPen,
+            gridVisionPenalty: gvPen,
+            heartPenalty: heartPen,
+            finalScore: finalScore
         )
     }
 }

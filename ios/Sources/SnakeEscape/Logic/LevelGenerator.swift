@@ -101,8 +101,8 @@ public enum LevelGenerator {
 
                         // 4. Kiểm chứng tính hợp lệ của tia thoát bằng chính Engine
                         let testState = GameState(
-                            width = width,
-                            height = height,
+                            width: width,
+                            height: height,
                             snakes: placedSnakes + [candidateSnake],
                             lockedCells: lockedCells,
                             hearts: config.hearts

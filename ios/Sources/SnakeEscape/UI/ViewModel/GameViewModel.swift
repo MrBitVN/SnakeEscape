@@ -203,7 +203,7 @@ public final class GameViewModel: ObservableObject {
         onBlocked: @escaping (Snake, Cell) -> Void
     ) {
         guard uiState.gameStatus == .playing else { return }
-        guard let snake = uiState.gameState.findSnake(snakeId) else { return }
+        guard let snake = uiState.gameState.findSnake(id: snakeId) else { return }
 
         if SnakeEscapeEngine.canEscape(state: uiState.gameState, snakeId: snakeId) {
             let result = SnakeEscapeEngine.tryMove(state: uiState.gameState, snakeId: snakeId)

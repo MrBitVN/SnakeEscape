@@ -99,7 +99,6 @@ public struct SettingsSheet: View {
                     .foregroundColor(colors.textSecondary)
 
                 HStack(spacing: 8) {
-                    ThemeSegmentButton(title: strings.langVietnamese, value: "VI", current: $language, colors: colors)
                     ThemeSegmentButton(title: strings.langEnglish, value: "EN", current: $language, colors: colors)
                 }
             }

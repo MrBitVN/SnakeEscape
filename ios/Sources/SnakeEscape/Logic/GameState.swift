@@ -11,7 +11,7 @@ public struct GameState: Equatable, Codable {
     public let height: Int
     public let snakes: [Snake]
     public let lockedCells: Set<Cell>
-    public let hearts: Int
+    public var hearts: Int
     public let history: [GameState]
 
     public init(

@@ -254,19 +254,14 @@ public struct SnakeEscapeGameView: View {
             set: { if !$0 { viewModel.closeSettings() } }
         )) {
             SettingsSheet(
-                soundEnabled: state.soundEnabled,
-                musicEnabled: state.musicEnabled,
-                hapticEnabled: state.hapticEnabled,
-                themeMode: state.themeMode,
-                language: "EN",
+                soundEnabled: Binding(get: { viewModel.uiState.soundEnabled }, set: { viewModel.setSoundEnabled($0) }),
+                musicEnabled: Binding(get: { viewModel.uiState.musicEnabled }, set: { viewModel.setMusicEnabled($0) }),
+                hapticEnabled: Binding(get: { viewModel.uiState.hapticEnabled }, set: { viewModel.setHapticEnabled($0) }),
+                themeMode: Binding(get: { viewModel.uiState.themeMode }, set: { viewModel.setThemeMode($0) }),
+                language: Binding(get: { "EN" }, set: { _ in }),
                 colors: colors,
                 strings: strings,
-                onSoundToggle: { viewModel.setSoundEnabled($0) },
-                onMusicToggle: { viewModel.setMusicEnabled($0) },
-                onHapticToggle: { viewModel.setHapticEnabled($0) },
-                onThemeSelect: { viewModel.setThemeMode($0) },
-                onLanguageSelect: { _ in },
-                onClose: { viewModel.closeSettings() }
+                onDismiss: { viewModel.closeSettings() }
             )
         }
     }
@@ -296,7 +291,7 @@ public struct SnakeEscapeGameView: View {
 
                 let animState = EscapingSnakeAnimationState(
                     snake: snake,
-                    pathCells: pathCells,
+                    polyline: pathCells.map { CGPoint(x: CGFloat($0.x), y: CGFloat($0.y)) },
                     progress: 0.0
                 )
                 self.escapingSnake = animState

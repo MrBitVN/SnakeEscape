@@ -29,32 +29,32 @@ public struct GameColorScheme: Equatable {
 public enum SnakeColors {
     // Dark Theme Colors
     public static let darkScheme = GameColorScheme(
-        background = Color(red: 0.06, green: 0.09, blue: 0.16),       // Slate 900 #0F172A
-        boardBackground = Color(red: 0.12, green: 0.16, blue: 0.23),  // Slate 800 #1E293B
-        gridLine = Color(red: 0.20, green: 0.25, blue: 0.33),         // Slate 700 #334155
-        cellEmpty = Color(red: 0.09, green: 0.13, blue: 0.20),        // Deep navy #162032
-        cellLocked = Color(red: 0.04, green: 0.06, blue: 0.10),       // Cutout black #0B0F19
-        cellLockedBorder = Color(red: 0.14, green: 0.18, blue: 0.26),
-        surface = Color(red: 0.12, green: 0.16, blue: 0.23),
-        surfaceVariant = Color(red: 0.15, green: 0.21, blue: 0.29),
-        textPrimary = Color(red: 0.97, green: 0.98, blue: 0.99),
-        textSecondary = Color(red: 0.58, green: 0.64, blue: 0.72),
-        isDark = true
+        background: Color(red: 0.06, green: 0.09, blue: 0.16),       // Slate 900 #0F172A
+        boardBackground: Color(red: 0.12, green: 0.16, blue: 0.23),  // Slate 800 #1E293B
+        gridLine: Color(red: 0.20, green: 0.25, blue: 0.33),         // Slate 700 #334155
+        cellEmpty: Color(red: 0.09, green: 0.13, blue: 0.20),        // Deep navy #162032
+        cellLocked: Color(red: 0.04, green: 0.06, blue: 0.10),       // Cutout black #0B0F19
+        cellLockedBorder: Color(red: 0.14, green: 0.18, blue: 0.26),
+        surface: Color(red: 0.12, green: 0.16, blue: 0.23),
+        surfaceVariant: Color(red: 0.15, green: 0.21, blue: 0.29),
+        textPrimary: Color(red: 0.97, green: 0.98, blue: 0.99),
+        textSecondary: Color(red: 0.58, green: 0.64, blue: 0.72),
+        isDark: true
     )
 
     // Light Theme Colors
     public static let lightScheme = GameColorScheme(
-        background = Color(red: 0.95, green: 0.96, blue: 0.98),       // Slate 100 #F1F5F9
-        boardBackground = Color.white,
-        gridLine = Color(red: 0.89, green: 0.91, blue: 0.94),         // Slate 200 #E2E8F0
-        cellEmpty = Color(red: 0.97, green: 0.98, blue: 0.99),
-        cellLocked = Color(red: 0.80, green: 0.84, blue: 0.88),       // Slate 300 #CBD5E1
-        cellLockedBorder = Color(red: 0.58, green: 0.64, blue: 0.72),
-        surface = Color.white,
-        surfaceVariant = Color(red: 0.89, green: 0.91, blue: 0.94),
-        textPrimary = Color(red: 0.06, green: 0.09, blue: 0.16),
-        textSecondary = Color(red: 0.39, green: 0.45, blue: 0.55),
-        isDark = false
+        background: Color(red: 0.95, green: 0.96, blue: 0.98),       // Slate 100 #F1F5F9
+        boardBackground: Color.white,
+        gridLine: Color(red: 0.89, green: 0.91, blue: 0.94),         // Slate 200 #E2E8F0
+        cellEmpty: Color(red: 0.97, green: 0.98, blue: 0.99),
+        cellLocked: Color(red: 0.80, green: 0.84, blue: 0.88),       // Slate 300 #CBD5E1
+        cellLockedBorder: Color(red: 0.58, green: 0.64, blue: 0.72),
+        surface: Color.white,
+        surfaceVariant: Color(red: 0.89, green: 0.91, blue: 0.94),
+        textPrimary: Color(red: 0.06, green: 0.09, blue: 0.16),
+        textSecondary: Color(red: 0.39, green: 0.45, blue: 0.55),
+        isDark: false
     )
 
     // 8 Bảng màu Pastel / Neon rực rỡ dành cho các con rắn
