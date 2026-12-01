@@ -34,6 +34,13 @@
 		A00000252D00000100000025 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B00000252D00000100000025 /* Assets.xcassets */; };
 		A00000302D00000100000030 /* SnakeEscapeEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000302D00000100000030 /* SnakeEscapeEngineTests.swift */; };
 		A00000312D00000100000031 /* LevelGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000312D00000100000031 /* LevelGeneratorTests.swift */; };
+		A00000502D00000100000050 /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000502D00000100000050 /* GameSession.swift */; };
+		A00000512D00000100000051 /* ScoringConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000512D00000100000051 /* ScoringConfig.swift */; };
+		A00000522D00000100000052 /* UserRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000522D00000100000052 /* UserRepository.swift */; };
+		A00000532D00000100000053 /* LeaderboardRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000532D00000100000053 /* LeaderboardRepository.swift */; };
+		A00000542D00000100000054 /* GameSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000542D00000100000054 /* GameSessionTests.swift */; };
+		A00000552D00000100000055 /* ScoreCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000552D00000100000055 /* ScoreCalculatorTests.swift */; };
+		A00000562D00000100000056 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = B00000562D00000100000056 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -77,6 +84,13 @@
 		B00000252D00000100000025 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B00000302D00000100000030 /* SnakeEscapeEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnakeEscapeEngineTests.swift; sourceTree = "<group>"; };
 		B00000312D00000100000031 /* LevelGeneratorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelGeneratorTests.swift; sourceTree = "<group>"; };
+		B00000502D00000100000050 /* GameSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
+		B00000512D00000100000051 /* ScoringConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoringConfig.swift; sourceTree = "<group>"; };
+		B00000522D00000100000052 /* UserRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRepository.swift; sourceTree = "<group>"; };
+		B00000532D00000100000053 /* LeaderboardRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeaderboardRepository.swift; sourceTree = "<group>"; };
+		B00000542D00000100000054 /* GameSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSessionTests.swift; sourceTree = "<group>"; };
+		B00000552D00000100000055 /* ScoreCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreCalculatorTests.swift; sourceTree = "<group>"; };
+		B00000562D00000100000056 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -139,6 +153,8 @@
 				B00000082D00000100000008 /* LevelConfig.swift */,
 				B00000092D00000100000009 /* JavaRandom.swift */,
 				B00000102D00000100000010 /* LevelGenerator.swift */,
+				B00000502D00000100000050 /* GameSession.swift */,
+				B00000512D00000100000051 /* ScoringConfig.swift */,
 			);
 			path = Logic;
 			sourceTree = "<group>";
@@ -205,6 +221,8 @@
 			isa = PBXGroup;
 			children = (
 				B00000212D00000100000021 /* UserPreferencesRepository.swift */,
+				B00000522D00000100000052 /* UserRepository.swift */,
+				B00000532D00000100000053 /* LeaderboardRepository.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -223,6 +241,7 @@
 			children = (
 				B00000002D00000100000000 /* Info.plist */,
 				B00000252D00000100000025 /* Assets.xcassets */,
+				B00000562D00000100000056 /* GoogleService-Info.plist */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -240,6 +259,8 @@
 			children = (
 				B00000302D00000100000030 /* SnakeEscapeEngineTests.swift */,
 				B00000312D00000100000031 /* LevelGeneratorTests.swift */,
+				B00000542D00000100000054 /* GameSessionTests.swift */,
+				B00000552D00000100000055 /* ScoreCalculatorTests.swift */,
 			);
 			path = SnakeEscapeTests;
 			sourceTree = "<group>";
@@ -334,6 +355,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A00000252D00000100000025 /* Assets.xcassets in Resources */,
+				A00000562D00000100000056 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -368,6 +390,10 @@
 				A00000222D00000100000022 /* SoundManager.swift in Sources */,
 				A00000232D00000100000023 /* HapticManager.swift in Sources */,
 				A00000242D00000100000024 /* SnakeEscapeGameView.swift in Sources */,
+				A00000502D00000100000050 /* GameSession.swift in Sources */,
+				A00000512D00000100000051 /* ScoringConfig.swift in Sources */,
+				A00000522D00000100000052 /* UserRepository.swift in Sources */,
+				A00000532D00000100000053 /* LeaderboardRepository.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -377,6 +403,8 @@
 			files = (
 				A00000302D00000100000030 /* SnakeEscapeEngineTests.swift in Sources */,
 				A00000312D00000100000031 /* LevelGeneratorTests.swift in Sources */,
+				A00000542D00000100000054 /* GameSessionTests.swift in Sources */,
+				A00000552D00000100000055 /* ScoreCalculatorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
