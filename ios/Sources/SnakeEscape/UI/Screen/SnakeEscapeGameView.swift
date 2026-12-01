@@ -19,7 +19,14 @@ public struct SnakeEscapeGameView: View {
     }
 
     private var currentColors: GameColorScheme {
-        return SnakeColors.lightScheme
+        switch viewModel.uiState.themeMode {
+        case "DARK":
+            return SnakeColors.darkScheme
+        case "LIGHT":
+            return SnakeColors.lightScheme
+        default:
+            return systemColorScheme == .dark ? SnakeColors.darkScheme : SnakeColors.lightScheme
+        }
     }
 
     public var body: some View {
@@ -31,66 +38,103 @@ public struct SnakeEscapeGameView: View {
             colors.background
                 .ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                // 1. Top Bar (Matching Image 2 with runScore, countdown timer, hearts)
-                TopGameBarView(
-                    level: state.currentLevel,
-                    hearts: state.levelHearts,
-                    maxHearts: ScoringConfig.initialLevelHearts,
-                    runScore: state.runScore,
-                    timeSeconds: state.timeRemainingSeconds,
-                    escapedCount: state.escapedSnakeCount,
-                    totalCount: state.initialSnakeCount,
-                    canUndo: !state.gameState.history.isEmpty,
+            if state.screenState == .home {
+                HomeView(
+                    currentLevel: state.currentLevel,
+                    highestUnlockedLevel: state.highestUnlockedLevel,
+                    coins: state.coins,
+                    playerName: state.playerName,
+                    gameMode: state.gameMode,
                     colors: colors,
                     strings: strings,
-                    onPauseClick: {
+                    onPlayClick: {
                         soundManager.playTap()
                         hapticManager.tap()
-                        viewModel.pauseGame()
+                        viewModel.openGame()
                     },
-                    onUndoClick: {
+                    onOpenLeaderboard: {
                         soundManager.playTap()
-                        hapticManager.tap()
-                        viewModel.undo()
-                    }
-                )
-
-                // 2. Main Board Canvas
-                SnakeBoardCanvasView(
-                    state: state.gameState,
-                    colors: colors,
-                    shakingSnakeId: state.shakingSnakeId,
-                    shakeProgress: shakeProgress,
-                    blockedCell: state.blockedCell,
-                    blockedAlpha: blockedAlpha,
-                    hintSnakeId: state.hintSnakeId,
-                    isGridVisionActive: state.isGridVisionActive,
-                    escapingSnake: escapingSnake,
-                    onSnakeTapped: { snakeId in
-                        handleSnakeTap(snakeId: snakeId)
-                    }
-                )
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-                // 3. Bottom Booster Bar: ONLY Hint and Grid Vision, centered
-                BottomBoosterBarView(
-                    hintCount: state.hintBoosterCount,
-                    gridVisionCount: state.gridVisionBoosterCount,
-                    isGridVisionActive: state.isGridVisionActive,
-                    colors: colors,
-                    strings: strings,
-                    onHintClick: {
-                        soundManager.playTap()
-                        hapticManager.tap()
-                        viewModel.useHint()
+                        viewModel.openLeaderboard()
                     },
-                    onGridVisionClick: {
+                    onOpenShop: {
                         soundManager.playTap()
-                        hapticManager.tap()
-                        viewModel.useGridVision()
+                        viewModel.openShop()
+                    },
+                    onOpenSettings: {
+                        soundManager.playTap()
+                        viewModel.openSettings()
+                    },
+                    onClaimFreeCoins: {
+                        soundManager.playTap()
+                        viewModel.claimFreeCoins()
+                    },
+                    onToggleGameMode: {
+                        soundManager.playTap()
+                        viewModel.toggleGameMode()
                     }
                 )
+            } else {
+                VStack(spacing: 0) {
+                    // 1. Top Bar (Matching Image 2 with runScore, countdown timer, hearts)
+                    TopGameBarView(
+                        level: state.currentLevel,
+                        hearts: state.levelHearts,
+                        maxHearts: ScoringConfig.initialLevelHearts,
+                        runScore: state.runScore,
+                        timeSeconds: state.timeRemainingSeconds,
+                        escapedCount: state.escapedSnakeCount,
+                        totalCount: state.initialSnakeCount,
+                        canUndo: !state.gameState.history.isEmpty,
+                        colors: colors,
+                        strings: strings,
+                        onPauseClick: {
+                            soundManager.playTap()
+                            hapticManager.tap()
+                            viewModel.pauseGame()
+                        },
+                        onUndoClick: {
+                            soundManager.playTap()
+                            hapticManager.tap()
+                            viewModel.undo()
+                        }
+                    )
+
+                    // 2. Main Board Canvas
+                    SnakeBoardCanvasView(
+                        state: state.gameState,
+                        colors: colors,
+                        shakingSnakeId: state.shakingSnakeId,
+                        shakeProgress: shakeProgress,
+                        blockedCell: state.blockedCell,
+                        blockedAlpha: blockedAlpha,
+                        hintSnakeId: state.hintSnakeId,
+                        isGridVisionActive: state.isGridVisionActive,
+                        escapingSnake: escapingSnake,
+                        onSnakeTapped: { snakeId in
+                            handleSnakeTap(snakeId: snakeId)
+                        }
+                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                    // 3. Bottom Booster Bar: ONLY Hint and Grid Vision, centered
+                    BottomBoosterBarView(
+                        hintCount: state.hintBoosterCount,
+                        gridVisionCount: state.gridVisionBoosterCount,
+                        isGridVisionActive: state.isGridVisionActive,
+                        colors: colors,
+                        strings: strings,
+                        onHintClick: {
+                            soundManager.playTap()
+                            hapticManager.tap()
+                            viewModel.useHint()
+                        },
+                        onGridVisionClick: {
+                            soundManager.playTap()
+                            hapticManager.tap()
+                            viewModel.useGridVision()
+                        }
+                    )
+                }
             }
 
             // Dialog Tạm dừng (Pause) - No restart button
@@ -127,7 +171,7 @@ public struct SnakeEscapeGameView: View {
                     },
                     onHome: {
                         soundManager.playTap()
-                        viewModel.startNewRun()
+                        viewModel.backToHome()
                     }
                 )
             }
@@ -149,10 +193,61 @@ public struct SnakeEscapeGameView: View {
                     },
                     onHome: {
                         soundManager.playTap()
-                        viewModel.startNewRun()
+                        viewModel.backToHome()
                     }
                 )
             }
+
+            if state.isLeaderboardOpen {
+                LeaderboardDialogView(
+                    entries: viewModel.leaderboardRepository.leaderboard,
+                    currentUsername: state.playerName,
+                    colors: colors,
+                    strings: strings,
+                    onDismiss: { viewModel.closeLeaderboard() }
+                )
+            }
+
+            if state.isShopOpen {
+                ShopDialogView(
+                    coins: state.coins,
+                    colors: colors,
+                    strings: strings,
+                    onBuyBooster: { type in
+                        soundManager.playTap()
+                        viewModel.buyBooster(type: type)
+                    },
+                    onClaimFreeCoins: {
+                        soundManager.playTap()
+                        viewModel.claimFreeCoins()
+                    },
+                    onDismiss: { viewModel.closeShop() }
+                )
+            }
+
+            if state.isNameDialogOpen {
+                PlayerNameDialogView(
+                    initialName: state.playerName,
+                    isMandatory: state.isNameDialogMandatory,
+                    errorMessage: state.nameDialogError,
+                    isLoading: state.isNameRegistering,
+                    colors: colors,
+                    strings: strings,
+                    onConfirm: { name in
+                        soundManager.playTap()
+                        viewModel.confirmPlayerName(name)
+                    },
+                    onDismiss: { viewModel.closeNameDialog() }
+                )
+            }
+        }
+        .alert("Mid-Game Exit Penalty", isPresented: Binding(
+            get: { viewModel.uiState.midGamePenaltyNotice },
+            set: { if !$0 { viewModel.dismissMidGamePenaltyNotice() } }
+        )) {
+            Button("OK") { viewModel.dismissMidGamePenaltyNotice() }
+        } message: {
+            Text("You left a level mid-game. 1 heart has been deducted.")
         }
         .sheet(isPresented: Binding(
             get: { viewModel.uiState.isSettingsOpen },

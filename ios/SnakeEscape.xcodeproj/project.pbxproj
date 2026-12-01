@@ -41,6 +41,8 @@
 		A00000542D00000100000054 /* GameSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000542D00000100000054 /* GameSessionTests.swift */; };
 		A00000552D00000100000055 /* ScoreCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000552D00000100000055 /* ScoreCalculatorTests.swift */; };
 		A00000562D00000100000056 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = B00000562D00000100000056 /* GoogleService-Info.plist */; };
+		A00000572D00000100000057 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000572D00000100000057 /* HomeView.swift */; };
+		A00000582D00000100000058 /* HomeDialogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000582D00000100000058 /* HomeDialogsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -91,6 +93,8 @@
 		B00000542D00000100000054 /* GameSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSessionTests.swift; sourceTree = "<group>"; };
 		B00000552D00000100000055 /* ScoreCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreCalculatorTests.swift; sourceTree = "<group>"; };
 		B00000562D00000100000056 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		B00000572D00000100000057 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B00000582D00000100000058 /* HomeDialogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDialogsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -195,6 +199,7 @@
 				B00000172D00000100000017 /* LevelSelectSheet.swift */,
 				B00000182D00000100000018 /* SettingsSheet.swift */,
 				B00000192D00000100000019 /* GameDialogViews.swift */,
+				B00000582D00000100000058 /* HomeDialogsView.swift */,
 			);
 			path = Dialog;
 			sourceTree = "<group>";
@@ -205,6 +210,7 @@
 				B00000152D00000100000015 /* TopGameBarView.swift */,
 				B00000162D00000100000016 /* BottomBoosterBarView.swift */,
 				B00000242D00000100000024 /* SnakeEscapeGameView.swift */,
+				B00000572D00000100000057 /* HomeView.swift */,
 			);
 			path = Screen;
 			sourceTree = "<group>";
@@ -394,6 +400,8 @@
 				A00000512D00000100000051 /* ScoringConfig.swift in Sources */,
 				A00000522D00000100000052 /* UserRepository.swift in Sources */,
 				A00000532D00000100000053 /* LeaderboardRepository.swift in Sources */,
+				A00000572D00000100000057 /* HomeView.swift in Sources */,
+				A00000582D00000100000058 /* HomeDialogsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

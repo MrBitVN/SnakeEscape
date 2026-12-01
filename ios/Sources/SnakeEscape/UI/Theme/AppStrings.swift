@@ -42,6 +42,16 @@ public struct AppStrings: Equatable {
     public let player: String
     public let rank: String
     public let home: String
+    public let shop: String
+    public let coins: String
+    public let freeCoins: String
+    public let enterNameTitle: String
+    public let enterNameDesc: String
+    public let usernameHint: String
+    public let usernameTooShort: String
+    public let confirm: String
+    public let campaignMode: String
+    public let challengeMode: String
 }
 
 public enum StringsHelper {
@@ -86,7 +96,17 @@ public enum StringsHelper {
         leaderboard: "Leaderboard",
         player: "Player",
         rank: "Rank",
-        home: "Home"
+        home: "Home",
+        shop: "Shop",
+        coins: "Coins",
+        freeCoins: "Free Coins",
+        enterNameTitle: "Choose Your Username",
+        enterNameDesc: "Enter a unique username (3-16 chars: letters, numbers, underscore) for the global leaderboard.",
+        usernameHint: "Enter username...",
+        usernameTooShort: "Username must be at least 3 characters",
+        confirm: "Confirm",
+        campaignMode: "Classic",
+        challengeMode: "Challenge"
     )
 
     public static func getStrings(for languagePref: String) -> AppStrings {

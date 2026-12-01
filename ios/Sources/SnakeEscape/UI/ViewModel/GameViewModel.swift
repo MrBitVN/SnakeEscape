@@ -1,6 +1,11 @@
 import Foundation
 import Combine
 
+public enum ScreenState: Equatable {
+    case home
+    case gameplay
+}
+
 public enum GameStatus: Equatable {
     case playing
     case paused
@@ -10,7 +15,9 @@ public enum GameStatus: Equatable {
 }
 
 public struct GameUiState: Equatable {
+    public var screenState: ScreenState = .home
     public var currentLevel: Int = 1
+    public var gameMode: GameMode = .campaign
     public var gameState: GameState
     public var initialSnakeCount: Int
     public var escapedSnakeCount: Int = 0
@@ -29,7 +36,12 @@ public struct GameUiState: Equatable {
     public var playerName: String = ""
     public var isRegistered: Bool = false
     public var isNameDialogOpen: Bool = false
+    public var isNameDialogMandatory: Bool = false
+    public var nameDialogError: String? = nil
+    public var isNameRegistering: Bool = false
     public var isLeaderboardOpen: Bool = false
+    public var isShopOpen: Bool = false
+    public var earnedCoinsOnWin: Int = 0
     public var hintBoosterCount: Int = 3
     public var gridVisionBoosterCount: Int = 3
     public var isSettingsOpen: Bool = false
@@ -40,6 +52,7 @@ public struct GameUiState: Equatable {
     public var runSummary: RunSummary? = nil
     public var lastScoreBreakdown: LevelScoreBreakdown? = nil
     public var levelStartTimeMs: Int64 = 0
+    public var midGamePenaltyNotice: Bool = false
 
     public var isGameOver: Bool { gameStatus == .runOver }
     public var isWon: Bool { gameStatus == .won }
@@ -94,18 +107,44 @@ public final class GameViewModel: ObservableObject {
         // Mid-game anti-cheat penalty check
         checkMidGameExitPenalty()
 
+        // Force mandatory username registration on first launch
+        if !repository.isRegistered {
+            self.uiState.isNameDialogOpen = true
+            self.uiState.isNameDialogMandatory = true
+        }
+
         // Start real-time listener if registered
         if !repository.playerName.isEmpty {
             leaderboardRepository.startRealtimeListener(currentUsername: repository.playerName)
         }
     }
 
+    public func toggleGameMode() {
+        let newMode: GameMode = uiState.gameMode == .campaign ? .challenge : .campaign
+        uiState.gameMode = newMode
+    }
+
+    public func openGame() {
+        if !uiState.isRegistered {
+            uiState.isNameDialogOpen = true
+            uiState.isNameDialogMandatory = true
+            return
+        }
+        startNewRun()
+    }
+
+    public func backToHome() {
+        pauseGame()
+        uiState.screenState = .home
+    }
+
     public func startNewRun() {
         let runState = gameSession.startNewRun()
-        let config = LevelConfig.fromLevel(1)
-        var newState = LevelGenerator.generate(level: 1)
+        let config = LevelConfig.fromLevel(1, mode: uiState.gameMode)
+        var newState = LevelGenerator.generate(level: 1, mode: uiState.gameMode)
         newState.hearts = ScoringConfig.initialLevelHearts
 
+        uiState.screenState = .gameplay
         uiState.currentLevel = 1
         uiState.gameState = newState
         uiState.initialSnakeCount = newState.snakes.count
@@ -117,6 +156,7 @@ public final class GameViewModel: ObservableObject {
         uiState.levelsCleared = 0
         uiState.gameStatus = .playing
         uiState.runSummary = nil
+        uiState.midGamePenaltyNotice = false
         uiState.levelStartTimeMs = Int64(Date().timeIntervalSince1970 * 1000)
 
         repository.saveActiveRunState(gameSession.state)
@@ -131,6 +171,7 @@ public final class GameViewModel: ObservableObject {
                 switch penalty {
                 case .canRetry(let hearts):
                     uiState.levelHearts = hearts
+                    uiState.midGamePenaltyNotice = true
                     repository.saveActiveRunState(gameSession.state)
                 case .runOver(let summary):
                     handleRunOver(summary)
@@ -145,7 +186,7 @@ public final class GameViewModel: ObservableObject {
             .autoconnect()
             .sink { [weak self] _ in
                 guard let self = self else { return }
-                guard self.uiState.gameStatus == .playing else { return }
+                guard self.uiState.screenState == .gameplay && self.uiState.gameStatus == .playing else { return }
 
                 if self.uiState.timeRemainingSeconds <= 1 {
                     self.uiState.timeRemainingSeconds = 0
@@ -198,7 +239,7 @@ public final class GameViewModel: ObservableObject {
     private func onLevelWon() {
         timerCancellable?.cancel()
         let level = uiState.currentLevel
-        let limit = ScoringConfig.getTimeLimitSeconds(level: level)
+        let limit = LevelConfig.fromLevel(level, mode: uiState.gameMode).timeLimitSeconds
         let elapsed = max(1.0, Double(Int64(Date().timeIntervalSince1970 * 1000) - uiState.levelStartTimeMs) / 1000.0)
 
         let breakdown = gameSession.onLevelSuccess(
@@ -207,10 +248,19 @@ public final class GameViewModel: ObservableObject {
             playerName: uiState.playerName
         )
 
+        let earnedCoins = 30 + max(10, uiState.timeRemainingSeconds / 5)
+        repository.addCoins(earnedCoins)
+        if level + 1 > repository.highestUnlockedLevel {
+            repository.highestUnlockedLevel = level + 1
+        }
+
         uiState.runScore = gameSession.state.accumulatedScore
         uiState.totalTimeMs = gameSession.state.totalTimeMs
         uiState.levelsCleared = gameSession.state.levelsCleared
         uiState.lastScoreBreakdown = breakdown
+        uiState.earnedCoinsOnWin = earnedCoins
+        uiState.coins = repository.coins
+        uiState.highestUnlockedLevel = repository.highestUnlockedLevel
         uiState.gameStatus = .won
 
         repository.saveActiveRunState(gameSession.state)
@@ -219,8 +269,8 @@ public final class GameViewModel: ObservableObject {
     public func nextLevel() {
         let nextLvl = uiState.currentLevel + 1
         gameSession.enterLevel(nextLvl)
-        let config = LevelConfig.fromLevel(nextLvl)
-        var newState = LevelGenerator.generate(level: nextLvl)
+        let config = LevelConfig.fromLevel(nextLvl, mode: uiState.gameMode)
+        var newState = LevelGenerator.generate(level: nextLvl, mode: uiState.gameMode)
         newState.hearts = ScoringConfig.initialLevelHearts
 
         uiState.currentLevel = nextLvl
@@ -243,14 +293,15 @@ public final class GameViewModel: ObservableObject {
     private func onLevelFailed() {
         timerCancellable?.cancel()
         let currentLevel = uiState.currentLevel
+        let currentMode = uiState.gameMode
         switch gameSession.onLevelFailure(playerName: uiState.playerName) {
         case .canRetry(let heartsRemaining):
             // Trừ tim ngay trên UI
             uiState.levelHearts = heartsRemaining
             uiState.gameState.hearts = heartsRemaining
 
-            let config = LevelConfig.fromLevel(currentLevel)
-            var refreshed = LevelGenerator.generate(level: currentLevel)
+            let config = LevelConfig.fromLevel(currentLevel, mode: currentMode)
+            var refreshed = LevelGenerator.generate(level: currentLevel, mode: currentMode)
             refreshed.hearts = heartsRemaining
 
             repository.saveActiveRunState(gameSession.state)
@@ -383,5 +434,81 @@ public final class GameViewModel: ObservableObject {
     public func setThemeMode(_ mode: String) {
         repository.themeMode = mode
         uiState.themeMode = mode
+    }
+
+    public func dismissMidGamePenaltyNotice() {
+        uiState.midGamePenaltyNotice = false
+    }
+
+    public func claimFreeCoins() {
+        repository.addCoins(50)
+        uiState.coins = repository.coins
+    }
+
+    public func buyBooster(type: String) {
+        let cost = 50
+        if repository.consumeCoins(cost) {
+            uiState.coins = repository.coins
+            if type == "HINT" {
+                repository.addHint(count: 3)
+                uiState.hintBoosterCount = repository.hintBoosterCount
+            } else if type == "GRID_VISION" {
+                repository.addGridVision(count: 3)
+                uiState.gridVisionBoosterCount = repository.gridVisionBoosterCount
+            }
+        }
+    }
+
+    public func openNameDialog(isMandatory: Bool = false) {
+        uiState.isNameDialogOpen = true
+        uiState.isNameDialogMandatory = isMandatory
+        uiState.nameDialogError = nil
+    }
+
+    public func closeNameDialog() {
+        if !uiState.isNameDialogMandatory {
+            uiState.isNameDialogOpen = false
+            uiState.nameDialogError = nil
+        }
+    }
+
+    public func confirmPlayerName(_ name: String) {
+        uiState.isNameRegistering = true
+        uiState.nameDialogError = nil
+        Task { @MainActor in
+            do {
+                let registeredName = try await userRepository.registerUsername(name)
+                uiState.playerName = registeredName
+                uiState.isRegistered = true
+                uiState.isNameDialogOpen = false
+                uiState.isNameRegistering = false
+                uiState.nameDialogError = nil
+                leaderboardRepository.startRealtimeListener(currentUsername: registeredName)
+            } catch {
+                uiState.isNameRegistering = false
+                uiState.nameDialogError = error.localizedDescription
+            }
+        }
+    }
+
+    public func openLeaderboard() {
+        if !uiState.isRegistered {
+            openNameDialog(isMandatory: true)
+        } else {
+            leaderboardRepository.startRealtimeListener(currentUsername: uiState.playerName)
+            uiState.isLeaderboardOpen = true
+        }
+    }
+
+    public func closeLeaderboard() {
+        uiState.isLeaderboardOpen = false
+    }
+
+    public func openShop() {
+        uiState.isShopOpen = true
+    }
+
+    public func closeShop() {
+        uiState.isShopOpen = false
     }
 }
